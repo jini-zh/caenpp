@@ -31,14 +31,14 @@ includedir=
 pkgconfigdir=
 digitizer=
 
-argv=`(getopt -o '' -l 'help,prefix:,exec-prefix:,libdir:,includedir:,pkgconfigdir:,without-digitizer,with-digitizer' -- "$@")` || exit $?
+argv=$(getopt -o '' -l 'help,prefix:,exec-prefix:,bindir:,libdir:,includedir:,pkgconfigdir:,without-digitizer,with-digitizer' -- "$@") || exit $?
 eval "set -- ${argv[*]}"
 while [[ $1 != -- ]]; do
   case $1 in
     --help)              usage;            exit;;
     --prefix)            prefix="$2";      shift 2;;
     --exec-prefix)       exec_prefix="$2"; shift 2;;
-    --bindir)            bindir="$2"       shift 2;;
+    --bindir)            bindir="$2";      shift 2;;
     --libdir)            libdir="$2";      shift 2;;
     --includedir)        includedir="$2";  shift 2;;
     --pkgconfigdir)      pkgconfigdir="$2";  shift 2;;
@@ -96,7 +96,7 @@ bindir       := $bindir
 libdir       := $libdir
 includedir   := $includedir
 pkgconfigdir := $pkgconfigdir
-digitizer   := $digitizer
+digitizer    := $digitizer
 END
 
 echo Creating caen++.pc
@@ -108,7 +108,7 @@ Name: caen++
 Description: C++ bindings to CAEN libraries
 URL: https://github.com/jini-zh/caenpp
 Version: `< version`
-Libs: -L\${libdir} -lCAENComm -lCAENVME${digitizer:+ -lCAENDigitizer}
+Libs: -L\${libdir} -lcaen++ -lCAENComm -lCAENVME${digitizer:+ -lCAENDigitizer}
 Cflags: -I\${includedir}
 END
 

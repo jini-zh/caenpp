@@ -15,7 +15,7 @@ pkgconfigdir := $(DESTDIR)$(pkgconfigdir)
 CXXFLAGS ?= -O2 -pipe -march=native
 CXXFLAGS += -std=c++17
 
-version = 0.0.0
+version = $(file < version)
 
 libobjects = caen comm vme $(digitizer) v792 v812 v1290 v1495 v6534
 objects = $(libobjects) caen-rw
@@ -45,7 +45,7 @@ install: libcaen++.so caen-rw
 	ln -sf libcaen++.so.$(version) $(libdir)/libcaen++.so
 	-ldconfig $(libdir)
 	install -d $(pkgconfigdir)
-	install caen++.pc $(pkgconfigdir)
+	install -m 644 caen++.pc $(pkgconfigdir)
 	install -d $(includedir)/caen++
 	install -m 644 $(libobjects:=.hpp) $(includedir)/caen++
 	install -d $(bindir)
