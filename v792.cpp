@@ -8,7 +8,7 @@ namespace caen {
 
 V792::V792(const Connection& connection): Device(connection) {
   // Known versions: 0x11 (V792AA), 0x13 (V792AC), 0xE1 (V792NA), 0xE3 (V792NC)
-  init(connection, version() & 0xF0 == 0xE0 ? V792N : V792A);
+  init(connection, (version() & 0xF0) == 0xE0 ? V792N : V792A);
 };
 
 void V792::init(const Connection& connection, Version version) {
